@@ -1,0 +1,19 @@
+# Certificats et clés privées SSL
+nginx/ssl/*
+!nginx/ssl/.gitkeep
+*.key
+*.pem
+
+# Fichiers personnels
+historique-commandes.txt
+SUIVI-PROJET.txt
+
+# Archives de sauvegarde
+*.tar.gz
+
+# Variables d'environnement
+.env
+.env.*
+
+# Fichiers système
+.DS_Store

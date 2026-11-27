@@ -1,0 +1,39 @@
+
+services:
+  apache1:
+    image: httpd:2.4
+    container_name: apache1
+    volumes:
+      - ./apache1:/usr/local/apache2/htdocs/:ro
+    networks:
+      - reverse-proxy-network
+    restart: unless-stopped
+
+  apache2:
+    image: httpd:2.4
+    container_name: apache2
+    volumes:
+      - ./apache2:/usr/local/apache2/htdocs/:ro
+    networks:
+      - reverse-proxy-network
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:stable
+    container_name: nginx-proxy
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    networks:
+      - reverse-proxy-network
+    depends_on:
+      - apache1
+      - apache2
+    restart: unless-stopped
+
+networks:
+  reverse-proxy-network:
+    driver: bridge
